@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desafio de Português: Advérbios</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f7f6; color: #333; line-height: 1.6; padding: 20px; }
+        .container { max-width: 800px; margin: auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        h1 { color: #2c3e50; text-align: center; border-bottom: 2px solid #3498db; padding-bottom: 10px; }
+        .question { margin-bottom: 25px; padding: 15px; border-left: 5px solid #3498db; background: #f9f9f9; }
+        .options { list-style: none; padding: 0; }
+        .options li { margin: 10px 0; }
+        button { background-color: #3498db; color: white; border: none; padding: 12px 20px; border-radius: 5px; cursor: pointer; font-size: 16px; width: 100%; transition: 0.3s; }
+        button:hover { background-color: #2980b9; }
+        #result { margin-top: 20px; padding: 20px; display: none; border-radius: 5px; text-align: center; font-weight: bold; font-size: 1.2em; }
+        .correct { color: #27ae60; background: #e8f5e9; border: 1px solid #27ae60; }
+        .wrong { color: #c0392b; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>📝 Teste: Advérbios</h1>
+    <form id="quizForm">
+        <div class="question">
+            <p><strong>1. Na frase "Eles caminhavam calmamente pelo parque", a palavra destacada é um advérbio de:</strong></p>
+            <ul class="options">
+                <li><input type="radio" name="q1" value="0"> Lugar</li>
+                <li><input type="radio" name="q1" value="0"> Tempo</li>
+                <li><input type="radio" name="q1" value="1"> Modo</li>
+                <li><input type="radio" name="q1" value="0"> Intensidade</li>
+            </ul>
+        </div>
+
+        <div class="question">
+            <p><strong>2. Qual das frases abaixo apresenta um advérbio de intensidade?</strong></p>
+            <ul class="options">
+                <li><input type="radio" name="q2" value="1"> Ele mora muito longe daqui.</li>
+                <li><input type="radio" name="q2" value="0"> Talvez ele chegue para o jantar.</li>
+                <li><input type="radio" name="q2" value="0"> Ontem estudamos para a prova.</li>
+                <li><input type="radio" name="q2" value="0"> Nós não aceitamos a proposta.</li>
+            </ul>
+        </div>
+
+        <div class="question">
+            <p><strong>3. Identifique a alternativa em que "amanhã" é classificado corretamente:</strong></p>
+            <ul class="options">
+                <li><input type="radio" name="q3" value="0"> Advérbio de Lugar</li>
+                <li><input type="radio" name="q3" value="1"> Advérbio de Tempo</li>
+                <li><input type="radio" name="q3" value="0"> Advérbio de Modo</li>
+                <li><input type="radio" name="q3" value="0"> Advérbio de Afirmação</li>
+            </ul>
+        </div>
+
+        <div class="question">
+            <p><strong>4. Em "Certamente faremos uma boa viagem", a palavra "Certamente" expressa:</strong></p>
+            <ul class="options">
+                <li><input type="radio" name="q4" value="0"> Dúvida</li>
+                <li><input type="radio" name="q4" value="0"> Negação</li>
+                <li><input type="radio" name="q4" value="0"> Lugar</li>
+                <li><input type="radio" name="q4" value="1"> Afirmação</li>
+            </ul>
+        </div>
+
+        <div class="question">
+            <p><strong>5. Qual das palavras abaixo é um advérbio de lugar?</strong></p>
+            <ul class="options">
+                <li><input type="radio" name="q5" value="0"> Sempre</li>
+                <li><input type="radio" name="q5" value="1"> Abaixo</li>
+                <li><input type="radio" name="q5" value="0"> Bem</li>
+                <li><input type="radio" name="q5" value="0"> Jamais</li>
+            </ul>
+        </div>
+
+        <button type="button" onclick="calculateScore()">Finalizar Teste</button>
+    </form>
+
+    <div id="result"></div>
+</div>
+
+<script>
+    function calculateScore() {
+        const form = document.getElementById('quizForm');
+        let score = 0;
+        let total = 5; // Ajustado para as 5 primeiras para exemplo, pode adicionar as 10
+        
+        const answers = new FormData(form);
+        for (let value of answers.values()) {
+            score += parseInt(value);
+        }
+
+        const resultDiv = document.getElementById('result');
+        resultDiv.style.display = 'block';
+        resultDiv.className = 'correct';
+        resultDiv.innerHTML = `Você acertou ${score} de ${total} questões!`;
+        
+        if(score < 3) {
+            resultDiv.innerHTML += "<br><span class='wrong'>Continue estudando!</span>";
+        } else {
+            resultDiv.innerHTML += "<br>Parabéns! Ótimo desempenho.";
+        }
+    }
+</script>
+
+</body>
+</html>
